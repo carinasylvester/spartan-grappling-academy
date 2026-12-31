@@ -729,8 +729,8 @@ h1 {
 .program-image[data-photo='women']::before {
   background-image: url('./previews/women.webp');
 }
-.program-image[data-photo='grip']::before {
-  background-image: url('./previews/grip.webp');
+.program-image[data-photo='room']::before {
+  background-image: url('./previews/room.webp');
 }
 .program-image[data-photo='belt']::before {
   background-image: url('./previews/belt.webp');
@@ -806,6 +806,8 @@ h1 {
   animation: enter 0.34s var(--ease);
 }
 .day {
+  display: grid;
+  grid-template-rows: subgrid;
   border-left: 1px solid var(--rule);
 }
 .day:last-child {
@@ -840,8 +842,10 @@ h1 {
   min-height: 132px;
   transition: background 0.25s;
 }
-.class + .class {
-  border-top: 1px solid var(--rule);
+@media (min-width: 921px) {
+  .class[data-later] {
+    border-top: 1px solid var(--rule);
+  }
 }
 .class svg {
   position: absolute;
@@ -933,10 +937,7 @@ h1 {
   top: 10px;
 }
 .session-dialog h3 {
-  font-size: 40px;
-}
-.session-dialog small {
-  font: 600 20px Barlow;
+  font-size: clamp(30px, 8vw, 40px);
 }
 .session-dialog p {
   margin: 20px 0;
@@ -1695,12 +1696,15 @@ footer.dark {
     color: #ab1e22;
     font-size: 15px;
   }
+  .class + .class {
+    border-top: 1px solid var(--rule);
+  }
   .class {
     min-height: 88px;
     padding: 16px;
     display: grid;
     justify-content: initial;
-    grid-template-columns: 37% 1fr 24px;
+    grid-template-columns: 25% 1fr 24px;
     grid-template-rows: auto auto;
     align-items: center;
     gap: 2px 12px;
@@ -2055,7 +2059,7 @@ footer.dark {
     text-wrap: balance;
   }
   .class {
-    grid-template-columns: 34% 1fr 20px;
+    grid-template-columns: 25% 1fr 20px;
     padding-inline: 10px;
     gap: 2px 8px;
   }
@@ -2126,7 +2130,7 @@ footer.dark {
     min-height: 700px;
   }
   .class {
-    grid-template-columns: 37% 1fr 16px;
+    grid-template-columns: 25% 1fr 16px;
     padding: 12px 4px;
   }
   .class-time {

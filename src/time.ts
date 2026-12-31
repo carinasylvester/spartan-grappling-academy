@@ -26,31 +26,22 @@ export function occurrence(s: Session, now: Date) {
   const localStart = midnight + minutes(s.start) * 60000
   let base = localStart <= wall ? midnight + 7 * dayMs : midnight
   while (suspendedDates.includes(new Date(base).toISOString().slice(0, 10))) base += 7 * dayMs
-  function toUtc(value: string) {
-    const target = base + minutes(value) * 60000
-    let guess = target
-    for (let j = 0; j < 2; j++) guess += target - wallTime(new Date(guess))
-    return new Date(guess)
-  }
-  return { session: s, start: toUtc(s.start), end: toUtc(s.end) }
+  const target = base + minutes(s.start) * 60000
+  let guess = target
+  for (let j = 0; j < 2; j++) guess += target - wallTime(new Date(guess))
+  return { session: s, start: new Date(guess) }
 }
 export const upcoming = (now: Date, items = sessions) =>
   items.map((s) => occurrence(s, now)).sort((a, b) => +a.start - +b.start)
-export const nextPublic = (now: Date) =>
-  upcoming(
-    now,
-    sessions.filter((s) => s.program !== 'private'),
-  )[0]
+export const nextPublic = (now: Date) => upcoming(now)[0]
 export const centralDate = (d: Date) =>
   d.toLocaleDateString('en-US', { timeZone: business.timezone, month: 'short', day: 'numeric' })
-export function time(t: string, period = true) {
+export function time(t: string) {
   const h = Number(t.slice(0, 2))
-  return (h % 12 || 12) + t.slice(2) + (period ? (h >= 12 ? ' PM' : ' AM') : '')
+  return (h % 12 || 12) + t.slice(2) + (h >= 12 ? ' PM' : ' AM')
 }
-export const range = (s: Session) =>
-  time(s.start, +s.start.slice(0, 2) < 12 !== +s.end.slice(0, 2) < 12) + '–' + time(s.end)
-export const title = (s: Session) =>
-  s.name + (s.ages ? ' (ages ' + s.ages + ')' : '') + ' · ' + s.style
+export const details = (s: Session) => [s.style, s.audience].filter(Boolean).join(' · ')
+export const title = (s: Session) => s.name + ' · ' + details(s)
 const stamp = (d: Date) =>
   d
     .toISOString()
@@ -58,8 +49,7 @@ const stamp = (d: Date) =>
     .replace(/\.\d{3}/, '')
 const escapeText = (s: string) => s.replace(/[\\,;]/g, '\\$&').replace(/\n/g, '\\n')
 export function calendar(item: ReturnType<typeof occurrence>, now: Date) {
-  const { session: s, start, end } = item
-  if (s.program === 'private') throw Error('Private session')
+  const { session: s, start } = item
   return [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
@@ -69,7 +59,6 @@ export function calendar(item: ReturnType<typeof occurrence>, now: Date) {
     'UID:' + s.program + '-' + stamp(start) + '@spartanspringtown.com',
     'DTSTAMP:' + stamp(now),
     'DTSTART:' + stamp(start),
-    'DTEND:' + stamp(end),
     'SUMMARY:' + escapeText(title(s)),
     'LOCATION:' + escapeText(address),
     'DESCRIPTION:' + escapeText(business.name + ' | ' + business.phone),

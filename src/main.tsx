@@ -15,7 +15,7 @@ import { Crew } from './community'
 import { Header, Brand, nav, Photo, Patch, Social, Hero } from './ui'
 import { Programs, Schedule, type Filter } from './training'
 import { BeltJourney } from './BeltJourney'
-import { business, locality, address, sessions } from './data.ts'
+import { business, locality, address } from './data.ts'
 import { wallTime } from './time.ts'
 import './style.css'
 
@@ -56,7 +56,6 @@ function Academy() {
     </section>
   )
 }
-const children = sessions.filter((s) => s.day === 1 && s.program === 'kids')
 const faq = [
   [
     'Do I need any martial arts experience?',
@@ -76,16 +75,15 @@ const faq = [
   ],
   [
     'What age can children start?',
-    children.map((s) => s.name + ' is for ages ' + s.ages + '.').join(' ') +
-      ' If your child is six, ask us which group would suit them best.',
+    'Kids Jiu-Jitsu starts at age four. Kids train No-Gi on Mondays and Wednesdays and in the Gi on Tuesdays and Thursdays. Friday wrestling is open to all ages.',
   ],
   [
     'Are there classes specifically for women?',
-    'Yes. The Women’s Only program offers both Gi and No-Gi training. You can filter the schedule to see those sessions together.',
+    'The weekly schedule doesn’t list a women’s-only class. Call us if you’d like help choosing an adult session.',
   ],
   [
     'Can I arrange private instruction?',
-    'Yes. Contact the academy about individual lessons, kids’ private classes, MMA private instruction or workshops. Please arrange these sessions in advance.',
+    'Contact the academy to ask about private lessons and workshops. These are arranged separately from the weekly classes.',
   ],
   [
     'How much does membership cost?',

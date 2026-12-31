@@ -22,11 +22,11 @@ All files below are in public/photos. Except for hero and journey, each includes
 | Base | Intended use |
 | --- | --- |
 | hero | Opening Gi exchange and Adult Gi |
-| room | Class environment for the Academy introduction |
-| grip | Lapel macro and Fundamentals |
+| room | Class environment for the Academy introduction and MMA & Kickboxing |
+| grip | Lapel macro for the Academy introduction |
 | kids | Kids Jiu-Jitsu |
-| youth | Teenish |
-| women | Women’s Only and alternate opening photo |
+| youth | Training partners for all-ages wrestling |
+| women | Competition Class and alternate opening photo |
 | nogi | Adult No-Gi and alternate opening photo |
 | belt | Black belt still life for private instruction and first class |
 | journey | White belt texture for five interactive belt colors. Color, rank bar and motion are rendered with CSS. |

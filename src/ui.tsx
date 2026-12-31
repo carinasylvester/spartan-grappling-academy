@@ -199,7 +199,7 @@ export function Hero({ now, reset }: { now: Date; reset: () => void }) {
             On the Mat<span>.</span>
           </h1>
           <p>
-            Brazilian Jiu-Jitsu for kids, teens, and adults
+            Brazilian Jiu-Jitsu for kids and adults
             <br className="wide" /> in Springtown, Texas.
           </p>
           <div className="actions">
@@ -216,7 +216,7 @@ export function Hero({ now, reset }: { now: Date; reset: () => void }) {
           <a className="next" href="#schedule" onClick={reset}>
             <span className="live">Next on the mat</span>
             <span className="session">
-              {s.name + ' ' + s.style}
+              {s.style ? 'Kids ' + s.style : s.name}
               <i />
               {weekdays[s.day - 1]}
               <i />

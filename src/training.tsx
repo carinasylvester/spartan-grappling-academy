@@ -5,7 +5,6 @@ import {
   CalendarPlus,
   Clock3,
   LockKeyhole,
-  Phone,
   X,
   Download,
 } from 'lucide-react'
@@ -20,7 +19,7 @@ import {
 } from './data.ts'
 import {
   time,
-  range,
+  details,
   wallTime,
   upcoming,
   calendar,
@@ -30,11 +29,11 @@ import {
 } from './time.ts'
 import { Photo } from './ui'
 
-export type Filter = Program | 'all'
+export type Filter = Session['program'] | 'all'
 function Times({ id }: { id: Program }) {
   const grouped = new Map<string, Session[]>()
   for (const s of sessions.filter((s) => s.program === id)) {
-    const key = s.name + s.start + s.end
+    const key = details(s) + s.start
     grouped.set(key, [...(grouped.get(key) || []), s])
   }
   return (
@@ -42,17 +41,11 @@ function Times({ id }: { id: Program }) {
       {[...grouped.values()].map((group) => {
         const s = group[0]
         return (
-          <li key={s.name + s.start}>
-            {(s.ages || id === 'private') && (
-              <strong>
-                {s.name}
-                {s.ages ? ' · Ages ' + s.ages : ''}
-              </strong>
-            )}
+          <li key={details(s) + s.start}>
+            <strong>{details(s)}</strong>
             <span>
               {group.map((v) => weekdays[v.day - 1].slice(0, 3)).join(' / ')} &nbsp;·&nbsp;{' '}
-              {range(s)}
-              {group.every((v) => v.style === s.style) ? ' · ' + s.style : ''}
+              {time(s.start)}
             </span>
           </li>
         )
@@ -142,11 +135,13 @@ export function Programs({ choose }: { choose: (id: Filter) => void }) {
                 {index === i && (
                   <>
                     <p>{text}</p>
-                    <Times id={id} />
+                    {id !== 'private' && <Times id={id} />}
                     <div className="program-actions">
-                      <a className="link" href="#schedule" onClick={() => choose(id)}>
-                        View Schedule <ArrowRight />
-                      </a>
+                      {id !== 'private' && (
+                        <a className="link" href="#schedule" onClick={() => choose(id)}>
+                          View Schedule <ArrowRight />
+                        </a>
+                      )}
                       <a className="link" href="#contact">
                         Ask about training <ArrowUpRight />
                       </a>
@@ -164,12 +159,11 @@ export function Programs({ choose }: { choose: (id: Filter) => void }) {
 const filters: [Filter, string][] = [
   ['all', 'All Classes'],
   ['kids', 'Kids'],
-  ['teen', 'Teenish'],
+  ['mma', 'MMA & Kickboxing'],
   ['gi', 'Adult Gi'],
   ['nogi', 'Adult No-Gi'],
-  ['women', 'Women’s Only'],
-  ['fundamentals', 'Fundamentals'],
-  ['private', 'Private'],
+  ['wrestling', 'Wrestling'],
+  ['competition', 'Competition'],
 ]
 
 export function Schedule({
@@ -185,9 +179,11 @@ export function Schedule({
   const today = new Date(wallTime(now)).getUTCDay()
   const holiday = suspendedDates.includes(new Date(wallTime(now)).toISOString().slice(0, 10))
   const items = sessions.filter((s) => filter === 'all' || s.program === filter)
+  const slots = [...new Set(items.map((s) => s.start))].sort()
   const days = weekdays.map((_, i) => i + 1).filter((d) => items.some((s) => s.day === d))
   const preferred = filter === 'all' ? next.day : upcoming(now, items)[0].session.day
-  const [day, setDay] = useState(preferred)
+  const [selectedDay, setDay] = useState(preferred)
+  const day = days.includes(selectedDay) ? selectedDay : preferred
   useEffect(() => {
     setDay(preferred)
   }, [filter, preferred])
@@ -211,7 +207,7 @@ export function Schedule({
           </span>
         </div>
         <p className="notice">
-          {holiday && 'Holiday break today. '}This sample schedule is part of an unofficial website concept.{' '}
+          {holiday && 'Holiday break today. '}This is an unofficial website concept.{' '}
           <a href={business.facebook} target="_blank" rel="noreferrer">
             Check the academy’s latest schedule
           </a>{' '}
@@ -250,6 +246,7 @@ export function Schedule({
             {weekdays.map((d, i) => (
               <div
                 key={d}
+                style={{ gridRow: `span ${slots.length + 1}` }}
                 className={
                   'day' + (day === i + 1 ? ' visible' : '') + (today === i + 1 ? ' today' : '')
                 }
@@ -267,21 +264,19 @@ export function Schedule({
                   .map((s) => (
                     <button
                       key={s.start}
+                      style={{ gridRow: slots.indexOf(s.start) + 2 }}
+                      data-later={s.start !== slots[0] || undefined}
                       className={'class' + (s === next ? ' upcoming' : '')}
                       onClick={() => show(s)}
                     >
-                      <span className="sr">
-                        {s.program === 'private' ? 'Private details for ' : 'Add to calendar, '}
-                        {d}{' '}
-                      </span>
-                      <span className="class-time">{range(s)}</span>
+                      <span className="sr">Add to calendar, {d} </span>
+                      <span className="class-time">{time(s.start)}</span>
                       <strong>{s.name}</strong>
                       <span className="details">
-                        {s.style}
-                        {s.ages ? ' · Ages ' + s.ages : ''}
+                        {details(s)}
                         {s === next && <b>Next</b>}
                       </span>
-                      {s.program === 'private' ? <LockKeyhole /> : <CalendarPlus />}
+                      <CalendarPlus />
                     </button>
                   ))}
                 {!days.includes(i + 1) && <div className="empty">—</div>}
@@ -294,7 +289,7 @@ export function Schedule({
             <CalendarPlus /> Select a class to add its next session to your calendar.
           </span>
           <span>
-            <LockKeyhole /> Private sessions by arrangement only.
+            <LockKeyhole /> Private training by arrangement only.
           </span>
         </div>
         <p className="confirm">
@@ -307,46 +302,27 @@ export function Schedule({
           </button>
           {selected && current && (
             <>
-              <span className="eyebrow">
-                {selected.program === 'private' ? 'By arrangement' : 'Next session'}
-              </span>
-              <h3>
-                {selected.name} {selected.ages && <small>Ages {selected.ages}</small>}
-              </h3>
+              <span className="eyebrow">Next session</span>
+              <h3>{selected.name}</h3>
               <p>
-                {weekdays[selected.day - 1]}
-                {selected.program !== 'private' ? ', ' + centralDate(current.start) : ''} ·{' '}
-                {selected.style}
+                {details(selected)}
                 <br />
-                {time(selected.start, false)}–{time(selected.end)} Central Time
+                {weekdays[selected.day - 1]}, {centralDate(current.start)} · {time(selected.start)}{' '}
+                Central Time
               </p>
-              {selected.program === 'private' ? (
-                <>
-                  <p>Contact the academy to arrange private instruction.</p>
-                  <a className="btn" href={'tel:' + business.tel}>
-                    <Phone />
-                    {business.phone}
-                  </a>
-                </>
-              ) : (
-                <>
-                  <p>
-                    This saves one class to your calendar. Call to confirm availability before
-                    visiting.
-                  </p>
-                  <a
-                    className="btn"
-                    href={
-                      'data:text/calendar;charset=utf-8,' +
-                      encodeURIComponent(calendar(current, now))
-                    }
-                    download={'spartan-' + selected.program + '.ics'}
-                  >
-                    <Download />
-                    Add to Calendar
-                  </a>
-                </>
-              )}
+              <p>
+                This saves the start time of one class. Call to confirm availability before visiting.
+              </p>
+              <a
+                className="btn"
+                href={
+                  'data:text/calendar;charset=utf-8,' + encodeURIComponent(calendar(current, now))
+                }
+                download={'spartan-' + selected.program + '.ics'}
+              >
+                <Download />
+                Add to Calendar
+              </a>
             </>
           )}
         </dialog>
