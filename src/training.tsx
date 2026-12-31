@@ -62,6 +62,24 @@ function Times({ id }: { id: Program }) {
 }
 export function Programs({ choose }: { choose: (id: Filter) => void }) {
   const [index, set] = useState(0)
+  const section = useRef<HTMLElement>(null)
+  const [preload, setPreload] = useState(false)
+
+  useEffect(() => {
+    // Warm only the responsive variants for this screen as the visitor approaches.
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+    if (connection?.saveData || !('IntersectionObserver' in window)) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        setPreload(true)
+        observer.disconnect()
+      },
+      { rootMargin: '700px 0px' },
+    )
+    observer.observe(section.current!)
+    return () => observer.disconnect()
+  }, [])
   const buttons = useRef<(HTMLButtonElement | null)[]>([])
   const select = (i: number) => {
     set(i)
@@ -72,7 +90,7 @@ export function Programs({ choose }: { choose: (id: Filter) => void }) {
     })
   }
   return (
-    <section className="dark pad" id="programs">
+    <section ref={section} className="dark pad" id="programs">
       <div className="wrap">
         <span className="eyebrow">Programs</span>
         <h2>
@@ -116,11 +134,13 @@ export function Programs({ choose }: { choose: (id: Filter) => void }) {
                 className="program-info"
                 hidden={index !== i}
               >
+                {(preload || index === i) && (
+                  <div className="program-image" data-photo={photo}>
+                    <Photo name={photo} eager={preload || index !== 0} background={index !== i} />
+                  </div>
+                )}
                 {index === i && (
                   <>
-                    <div className="program-image">
-                      <Photo name={photo} eager={index !== 0} />
-                    </div>
                     <p>{text}</p>
                     <Times id={id} />
                     <div className="program-actions">

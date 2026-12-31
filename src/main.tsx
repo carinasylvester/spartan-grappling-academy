@@ -252,7 +252,6 @@ function Footer({ now }: { now: Date }) {
           </a>
         </div>
       </div>
-      <div className="stitch" />
     </footer>
   )
 }

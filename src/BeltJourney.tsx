@@ -75,9 +75,7 @@ export function BeltJourney() {
                   }
                 }}
               >
-                <span className="fabric">
-                  <i />
-                </span>
+                <span className="fabric" />
               </button>
             ))}
           </div>

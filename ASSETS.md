@@ -10,7 +10,7 @@
 ## Independent visual assets
 
 - public/springtown.svg is a custom rendering of [OpenStreetMap](https://www.openstreetmap.org/copyright) streets, building footprints and land use, © OpenStreetMap contributors, ODbL 1.0. The pin uses the center coordinates in the academy homepage structured data, 32.9579261, -97.6951397. Geographic projection uses a local scale correction for latitude. Labels are positioned by hand in src/MapArtwork.tsx. Red highlights the section of J E Woody Road between South Main Street and the academy. The pin marks the academy coordinates. No live tiles. Preserve attribution.
-- public/cotton.svg supplies light screen-print texture. The seam detail is CSS.
+- public/cotton.svg supplies light screen-print texture.
 - Anton, Barlow Condensed and Manrope are bundled from Fontsource. Icons are from Lucide. License notices are in public/licenses.
 
 ## Generated campaign photography

@@ -143,10 +143,12 @@ export function Photo({
   name,
   hero = false,
   eager = false,
+  background = false,
 }: {
   name: string
   hero?: boolean
   eager?: boolean
+  background?: boolean
 }) {
   const path = './photos/' + name
   return (
@@ -165,7 +167,8 @@ export function Photo({
       }
       sizes={hero || name === 'group' ? '100vw' : '(max-width:780px) 100vw, 52vw'}
       loading={hero || eager ? 'eager' : 'lazy'}
-      fetchPriority={hero ? 'high' : 'auto'}
+      fetchPriority={hero ? 'high' : background ? 'low' : 'auto'}
+      onLoad={background ? (e) => void e.currentTarget.decode().catch(() => {}) : undefined}
       decoding="async"
       alt={alts[name]}
     />
