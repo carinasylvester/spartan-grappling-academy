@@ -9,18 +9,18 @@ const ranks = [
   ],
   [
     'Blue',
-    'Word gets around',
-    'You overhear a teammate warn someone about your scissor sweep. You didn’t know you had a reputation. Now you’ve got a whole room full of people helping you sharpen it.',
+    'The first sweep',
+    'Same black belt. Same escape. Only this time, you keep going. You catch them with a scissor sweep and land on top. They’re smiling before you are.',
   ],
   [
     'Purple',
     'Right on cue',
-    'You go for the sweep. Your partner plants a hand on the mat to stay upright. A year ago, that would’ve stopped you. Tonight, it’s exactly how you set up the triangle.',
+    'That black belt hasn’t fallen for your scissor sweep in months. Every time you try it, they post a hand on the mat. Tonight, that’s exactly where you wanted it. You lock in the triangle.',
   ],
   [
     'Brown',
-    'Two grips earlier',
-    'A teammate asks how you passed their guard. You reset with your knee halfway across their thigh, then stop. “Hang on. Go back two grips.”',
+    'Trading places',
+    'A white belt asks how to get out from under your side control. You switch places and let them pin you. “Put all your weight on me,” you tell them. “Now watch my knee.”',
   ],
   [
     'Black',
