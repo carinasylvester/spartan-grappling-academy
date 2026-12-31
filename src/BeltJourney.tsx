@@ -25,7 +25,7 @@ const ranks = [
   [
     'Black',
     'The other side of the round',
-    'That white belt who just escaped your side control? You taught them how to do it. And for the record, you were trying to hold them there.',
+    'That white belt who just escaped your side control? You taught them how to do it. They’ll replay those three seconds the whole drive home. So will you.',
   ],
 ]
 export function BeltJourney() {
