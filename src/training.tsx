@@ -207,7 +207,7 @@ export function Schedule({
           </span>
         </div>
         <p className="notice">
-          {holiday && 'Holiday break today. '}This is an unofficial website concept.{' '}
+          {holiday && 'Holiday break today. '}
           <a href={business.facebook} target="_blank" rel="noreferrer">
             Check the academy’s latest schedule
           </a>{' '}
