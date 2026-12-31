@@ -1,4 +1,4 @@
-import { business, address, sessions, suspendedDates, type Session } from './data.ts'
+import { business, sessions, suspendedDates, type Session } from './data.ts'
 
 const clock = new Intl.DateTimeFormat('en-US', {
   timeZone: business.timezone,
@@ -41,29 +41,3 @@ export function time(t: string) {
   return (h % 12 || 12) + t.slice(2) + (h >= 12 ? ' PM' : ' AM')
 }
 export const details = (s: Session) => [s.style, s.audience].filter(Boolean).join(' · ')
-export const title = (s: Session) => s.name + ' · ' + details(s)
-const stamp = (d: Date) =>
-  d
-    .toISOString()
-    .replace(/[-:]/g, '')
-    .replace(/\.\d{3}/, '')
-const escapeText = (s: string) => s.replace(/[\\,;]/g, '\\$&').replace(/\n/g, '\\n')
-export function calendar(item: ReturnType<typeof occurrence>, now: Date) {
-  const { session: s, start } = item
-  return [
-    'BEGIN:VCALENDAR',
-    'VERSION:2.0',
-    'PRODID:-//Spartan Grappling Academy//Training//EN',
-    'CALSCALE:GREGORIAN',
-    'BEGIN:VEVENT',
-    'UID:' + s.program + '-' + stamp(start) + '@spartanspringtown.com',
-    'DTSTAMP:' + stamp(now),
-    'DTSTART:' + stamp(start),
-    'SUMMARY:' + escapeText(title(s)),
-    'LOCATION:' + escapeText(address),
-    'DESCRIPTION:' + escapeText(business.name + ' | ' + business.phone),
-    'END:VEVENT',
-    'END:VCALENDAR',
-    '',
-  ].join('\r\n')
-}

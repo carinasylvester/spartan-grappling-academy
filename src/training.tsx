@@ -1,13 +1,5 @@
 import { useRef, useState, useEffect } from 'react'
-import {
-  ArrowUpRight,
-  ArrowRight,
-  CalendarPlus,
-  Clock3,
-  LockKeyhole,
-  X,
-  Download,
-} from 'lucide-react'
+import { ArrowUpRight, ArrowRight, Clock3, LockKeyhole } from 'lucide-react'
 import {
   programs,
   business,
@@ -17,16 +9,7 @@ import {
   type Session,
   type Program,
 } from './data.ts'
-import {
-  time,
-  details,
-  wallTime,
-  upcoming,
-  calendar,
-  centralDate,
-  occurrence,
-  nextPublic,
-} from './time.ts'
+import { time, details, wallTime, upcoming, centralDate } from './time.ts'
 import { Photo } from './ui'
 
 export type Filter = Session['program'] | 'all'
@@ -175,25 +158,18 @@ export function Schedule({
   choose: (v: Filter) => void
   now: Date
 }) {
-  const next = nextPublic(now).session
   const today = new Date(wallTime(now)).getUTCDay()
   const holiday = suspendedDates.includes(new Date(wallTime(now)).toISOString().slice(0, 10))
   const items = sessions.filter((s) => filter === 'all' || s.program === filter)
   const slots = [...new Set(items.map((s) => s.start))].sort()
   const days = weekdays.map((_, i) => i + 1).filter((d) => items.some((s) => s.day === d))
-  const preferred = filter === 'all' ? next.day : upcoming(now, items)[0].session.day
+  const { session: next, start } = upcoming(now, items)[0]
+  const preferred = next.day
   const [selectedDay, setDay] = useState(preferred)
   const day = days.includes(selectedDay) ? selectedDay : preferred
   useEffect(() => {
     setDay(preferred)
   }, [filter, preferred])
-  const [selected, setSelected] = useState<Session>()
-  const dialog = useRef<HTMLDialogElement>(null)
-  const current = selected && occurrence(selected, now)
-  const show = (s: Session) => {
-    setSelected(s)
-    dialog.current?.showModal()
-  }
   return (
     <section id="schedule" className="pad">
       <div className="wrap">
@@ -220,7 +196,7 @@ export function Schedule({
               aria-pressed={filter === id}
               onClick={() => {
                 choose(id)
-                if (id === 'all') setDay(next.day)
+                if (id === filter) setDay(preferred)
               }}
             >
               {name}
@@ -262,22 +238,21 @@ export function Schedule({
                 {items
                   .filter((s) => s.day === i + 1)
                   .map((s) => (
-                    <button
+                    <div
                       key={s.start}
                       style={{ gridRow: slots.indexOf(s.start) + 2 }}
                       data-later={s.start !== slots[0] || undefined}
                       className={'class' + (s === next ? ' upcoming' : '')}
-                      onClick={() => show(s)}
                     >
-                      <span className="sr">Add to calendar, {d} </span>
-                      <span className="class-time">{time(s.start)}</span>
+                      <time className="class-time" dateTime={s.start}>
+                        {time(s.start)}
+                      </time>
                       <strong>{s.name}</strong>
                       <span className="details">
                         {details(s)}
-                        {s === next && <b>Next</b>}
+                        {s === next && <b>Next · {centralDate(start)}</b>}
                       </span>
-                      <CalendarPlus />
-                    </button>
+                    </div>
                   ))}
                 {!days.includes(i + 1) && <div className="empty">—</div>}
               </div>
@@ -286,9 +261,6 @@ export function Schedule({
         </div>
         <div className="notes">
           <span>
-            <CalendarPlus /> Select a class to add its next session to your calendar.
-          </span>
-          <span>
             <LockKeyhole /> Private training by arrangement only.
           </span>
         </div>
@@ -296,36 +268,6 @@ export function Schedule({
           Schedules can change. <a href={'tel:' + business.tel}>Call the academy</a> to confirm
           before your first visit.
         </p>
-        <dialog ref={dialog} aria-label="Session details" className="session-dialog">
-          <button className="x" aria-label="Close session" onClick={() => dialog.current?.close()}>
-            <X />
-          </button>
-          {selected && current && (
-            <>
-              <span className="eyebrow">Next session</span>
-              <h3>{selected.name}</h3>
-              <p>
-                {details(selected)}
-                <br />
-                {weekdays[selected.day - 1]}, {centralDate(current.start)} · {time(selected.start)}{' '}
-                Central Time
-              </p>
-              <p>
-                This saves the start time of one class. Call to confirm availability before visiting.
-              </p>
-              <a
-                className="btn"
-                href={
-                  'data:text/calendar;charset=utf-8,' + encodeURIComponent(calendar(current, now))
-                }
-                download={'spartan-' + selected.program + '.ics'}
-              >
-                <Download />
-                Add to Calendar
-              </a>
-            </>
-          )}
-        </dialog>
       </div>
     </section>
   )

@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { calendar, nextPublic, wallTime, occurrence } from '../src/time.ts'
+import { nextPublic, wallTime, occurrence } from '../src/time.ts'
 import { sessions, programs } from '../src/data.ts'
 
 test('Springtown local dates work across UTC midnight and week boundaries', () => {
@@ -51,7 +51,7 @@ test('the weekly calendar has all 14 classes, with matching styles and audiences
   }
 })
 
-test('calendar files preserve local start times without inventing class durations', () => {
+test('weekly sessions preserve Springtown start times in winter and summer', () => {
   for (const date of ['2027-02-02', '2027-07-20']) {
     const now = new Date(date)
     for (const s of sessions) {
@@ -59,15 +59,6 @@ test('calendar files preserve local start times without inventing class duration
       assert.equal(new Date(wallTime(item.start)).getUTCDay(), s.day)
       assert.equal(new Date(wallTime(item.start)).toISOString().slice(11, 16), s.start)
       assert(item.start > now)
-      const file = calendar(item, now)
-      assert.match(file, /^BEGIN:VCALENDAR\r\n/)
-      assert.match(file, /END:VEVENT\r\nEND:VCALENDAR\r\n$/)
-      assert.match(file, /DTSTART:\d{8}T\d{6}Z\r\n/)
-      assert.doesNotMatch(file, /DTEND:|DURATION:/)
-      assert(file.includes(s.audience))
-      if (s.style) assert(file.includes(s.style))
-      assert(file.includes(s.name))
-      for (const line of file.split('\r\n')) assert(Buffer.byteLength(line) <= 75)
     }
   }
 })

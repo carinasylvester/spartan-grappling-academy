@@ -138,8 +138,7 @@ header,
 }
 h1,
 h2,
-.rank-info h3,
-.session-dialog h3 {
+.rank-info h3 {
   font:
     400 clamp(56px, 5.35vw, 99px)/1.05 Anton,
     Impact,
@@ -312,7 +311,6 @@ figcaption,
 .social a,
 .gallery button,
 .toggle,
-.x,
 .address button {
   width: 44px;
   height: 44px;
@@ -836,29 +834,14 @@ h1 {
   width: 100%;
   justify-content: center;
   flex-direction: column;
-  position: relative;
   gap: 3px;
   padding: 12px clamp(12px, 1.35vw, 26px);
   min-height: 132px;
-  transition: background 0.25s;
 }
 @media (min-width: 921px) {
   .class[data-later] {
     border-top: 1px solid var(--rule);
   }
-}
-.class svg {
-  position: absolute;
-  right: 7%;
-  top: 21%;
-  width: 16px;
-  height: 16px;
-  color: #61615d;
-}
-.class:hover,
-.class:focus-visible {
-  background: #e9e5dc;
-  z-index: 1;
 }
 .class strong {
   font-size: clamp(16px, 1.3vw, 24px);
@@ -882,20 +865,26 @@ h1 {
   background: #bf2327;
   color: white;
 }
-.upcoming .details,
-.upcoming svg {
+.upcoming .details {
   color: inherit;
 }
-.upcoming:hover {
-  background: #a0171b;
-}
 .details b {
+  display: inline-block;
+  white-space: nowrap;
   font: 700 13px Barlow;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   border-left: 1px solid #fff9;
   padding-left: 9px;
   margin-left: 9px;
+}
+@media (min-width: 921px) and (max-width: 1370px), (max-width: 374px) {
+  .details b {
+    display: block;
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
 }
 .notes {
   margin-top: 20px;
@@ -921,29 +910,6 @@ h1 {
 }
 .day-select {
   display: none;
-}
-.session-dialog {
-  padding: 48px 36px 38px;
-  width: min(92vw, 455px);
-  color: var(--dark);
-  background: var(--light);
-}
-.session-dialog[open] {
-  animation: enter 0.32s var(--ease);
-}
-.x {
-  position: absolute;
-  right: 10px;
-  top: 10px;
-}
-.session-dialog h3 {
-  font-size: clamp(30px, 8vw, 40px);
-}
-.session-dialog p {
-  margin: 20px 0;
-}
-.session-dialog .btn {
-  width: 100%;
 }
 /* The ranks */
 #belts {
@@ -1467,17 +1433,10 @@ footer.dark {
   .class {
     min-height: 117px;
   }
-  .class svg {
-    top: 16px;
-    right: 8px;
-    width: 14px;
-  }
   .class-time {
     font-size: 13px;
   }
   .details b {
-    padding-left: 5px;
-    margin-left: 5px;
     font-size: 12px;
   }
   .pick {
@@ -1704,7 +1663,7 @@ footer.dark {
     padding: 16px;
     display: grid;
     justify-content: initial;
-    grid-template-columns: 25% 1fr 24px;
+    grid-template-columns: 25% 1fr;
     grid-template-rows: auto auto;
     align-items: center;
     gap: 2px 12px;
@@ -1715,13 +1674,6 @@ footer.dark {
   }
   .class strong {
     font-size: 18px;
-  }
-  .class svg {
-    position: static;
-    grid-column: 3;
-    grid-row: 1/3;
-    width: 20px;
-    height: 20px;
   }
   .details {
     font-size: 15px;
@@ -2059,7 +2011,6 @@ footer.dark {
     text-wrap: balance;
   }
   .class {
-    grid-template-columns: 25% 1fr 20px;
     padding-inline: 10px;
     gap: 2px 8px;
   }
@@ -2073,9 +2024,6 @@ footer.dark {
   }
   .details {
     font-size: 13px;
-  }
-  .class svg {
-    width: 18px;
   }
   .community h2 {
     max-width: 6ch;
@@ -2130,17 +2078,10 @@ footer.dark {
     min-height: 700px;
   }
   .class {
-    grid-template-columns: 25% 1fr 16px;
     padding: 12px 4px;
   }
   .class-time {
     font-size: 13px;
-  }
-  .details b {
-    display: block;
-    border: 0;
-    padding: 0;
-    margin: 0;
   }
   .program-actions .link {
     font-size: 14px;
@@ -2153,9 +2094,6 @@ footer.dark {
   }
   .faq button {
     gap: 13px;
-  }
-  .session-dialog {
-    padding: 42px 24px 24px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
