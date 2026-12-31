@@ -1,0 +1,153 @@
+.print-sheet {
+  display: none;
+}
+
+@page {
+  size: portrait;
+  margin: 0.5in;
+}
+@media print {
+  html,
+  body,
+  #root {
+    background: white;
+    color: #101011;
+    margin: 0;
+    padding: 0;
+  }
+  #root > :not(.print-sheet) {
+    display: none !important;
+  }
+  .print-sheet {
+    display: block;
+    break-inside: avoid;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .sheet-top,
+  .sheet-brand,
+  .sheet-contact {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sheet-top {
+    padding-bottom: 0.22in;
+    border-bottom: 1.5pt solid;
+    text-transform: uppercase;
+  }
+  .sheet-brand {
+    gap: 9pt;
+    font:
+      26pt/1.1 Anton,
+      Impact,
+      sans-serif;
+    letter-spacing: 0.045em;
+  }
+  .sheet-brand img {
+    width: 46pt;
+  }
+  .sheet-brand small {
+    display: block;
+    font:
+      700 10pt/1.25 Barlow,
+      sans-serif;
+    letter-spacing: 0.12em;
+  }
+  .sheet-place,
+  .sheet-contact {
+    font:
+      700 13pt/1.2 Barlow,
+      sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .sheet-place {
+    border-left: 26pt solid var(--red);
+    padding-left: 9pt;
+    line-height: 3pt;
+  }
+  .print-sheet h2 {
+    font:
+      74pt/1.1 Anton,
+      Impact,
+      sans-serif;
+    letter-spacing: -0.025em;
+    margin: 0.31in 0;
+  }
+  .print-sheet table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    text-align: left;
+    border-bottom: 2pt solid;
+  }
+  .print-sheet th,
+  .print-sheet td {
+    padding: 4pt 6pt;
+    vertical-align: middle;
+    text-align: center;
+  }
+  .print-sheet th:first-child {
+    text-align: left;
+    padding-left: 0;
+    width: 21%;
+  }
+  .print-sheet thead {
+    border-block: 2pt solid;
+    color: #101011;
+  }
+  .print-sheet thead th {
+    font:
+      700 21pt/1 Barlow,
+      sans-serif;
+    height: 0.68in;
+    color: #b91e24;
+  }
+  .print-sheet thead th:first-child {
+    color: #494849;
+    text-transform: uppercase;
+    font-size: 12pt;
+    letter-spacing: 0.07em;
+  }
+  .print-sheet tbody th {
+    font:
+      17pt/1.1 Anton,
+      Impact,
+      sans-serif;
+    text-transform: uppercase;
+  }
+  .print-sheet tbody tr {
+    height: 1.21in;
+    border-bottom: 1pt solid #bcbab5;
+  }
+  .print-sheet td {
+    border-left: 1pt solid #d2d0ce;
+    font:
+      600 11pt/1.4 Manrope,
+      sans-serif;
+    color: #454448;
+  }
+  .print-sheet td strong {
+    display: block;
+    font:
+      700 15pt/1.12 Barlow,
+      sans-serif;
+    margin-bottom: 5pt;
+    color: #101011;
+  }
+  .print-sheet td b {
+    font-weight: 800;
+    color: #b91e24;
+    margin-right: 6pt;
+  }
+  .sheet-contact {
+    padding-top: 0.22in;
+  }
+  .sheet-contact strong {
+    font:
+      700 16pt Barlow,
+      sans-serif;
+    letter-spacing: 0.03em;
+  }
+}

@@ -774,6 +774,38 @@ h1 {
   color: inherit;
 }
 /* Timetable */
+.schedule-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.schedule-heading .eyebrow {
+  margin: 0;
+}
+.print-button {
+  min-height: 44px;
+  gap: 9px;
+  white-space: nowrap;
+}
+.print-button:hover {
+  color: #ab1e22;
+}
+@media (max-width: 480px) {
+  .schedule-heading .eyebrow,
+  .print-button {
+    font-size: 14px;
+    letter-spacing: .06em;
+    gap: 7px;
+  }
+  .schedule-heading .eyebrow:before {
+    width: 20px;
+  }
+  .print-button svg {
+    width: 16px;
+  }
+}
 .zone {
   gap: 10px;
   letter-spacing: 0.09em;

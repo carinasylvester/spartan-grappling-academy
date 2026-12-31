@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Spartan Grappling Academy · Link preview</title>
+    <style>
+      @font-face {
+        font-family: Anton;
+        src: url('../node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2');
+      }
+      @font-face {
+        font-family: Barlow;
+        src: url('../node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2');
+      }
+      body {
+        margin: 0;
+        background: #101011;
+        color: #f8f5ed;
+        text-transform: uppercase;
+      }
+      main {
+        width: 1200px;
+        height: 630px;
+        position: relative;
+        background:
+          linear-gradient(90deg, #0d0d0f 0%, #0d0d0feb 22%, #0d0d0fbb 36%, transparent 60%),
+          url('../public/photos/hero.webp') 114px 51% / 100% auto no-repeat #0d0d0f;
+      }
+      .logo {
+        position: absolute;
+        top: 61px;
+        left: 66px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font: 41px/1.05 Anton;
+        letter-spacing: 0.045em;
+      }
+      small {
+        display: block;
+        font: 16px/1.3 Barlow;
+        letter-spacing: 0.11em;
+      }
+      h1 {
+        position: absolute;
+        top: 190px;
+        left: 65px;
+        margin: 0;
+        font: 120px/1.06 Anton;
+        letter-spacing: -0.025em;
+      }
+      span {
+        color: #ed3739;
+      }
+      p {
+        position: absolute;
+        left: 69px;
+        bottom: 67px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font: 25px/1 Barlow;
+        letter-spacing: 0.13em;
+        margin: 0;
+      }
+      p::before {
+        content: '';
+        height: 4px;
+        width: 53px;
+        background: #ed3739;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="logo">
+        <img src="../public/mark.svg" width="74" alt="" />
+        <div>Spartan<small>Grappling Academy</small></div>
+      </div>
+      <h1>Your Place<br />On the Mat<span>.</span></h1>
+      <p>Springtown, Texas</p>
+    </main>
+  </body>
+</html>

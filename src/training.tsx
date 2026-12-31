@@ -1,5 +1,5 @@
 import { useRef, useState, useEffect } from 'react'
-import { ArrowUpRight, ArrowRight, Clock3, LockKeyhole } from 'lucide-react'
+import { ArrowUpRight, ArrowRight, Clock3, LockKeyhole, Printer } from 'lucide-react'
 import {
   programs,
   business,
@@ -173,7 +173,12 @@ export function Schedule({
   return (
     <section id="schedule" className="pad">
       <div className="wrap">
-        <span className="eyebrow">Weekly schedule</span>
+        <div className="schedule-heading">
+          <span className="eyebrow">Weekly schedule</span>
+          <button className="link print-button" onClick={() => window.print()}>
+            <Printer aria-hidden="true" /> Print schedule
+          </button>
+        </div>
         <div className="between">
           <h2>
             Training times<span>.</span>

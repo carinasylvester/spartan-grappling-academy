@@ -14,6 +14,7 @@ import { MapArtwork } from './MapArtwork'
 import { Crew } from './community'
 import { Header, Brand, nav, Photo, Patch, Social, Hero } from './ui'
 import { Programs, Schedule, type Filter } from './training'
+import { PrintSchedule } from './PrintSchedule'
 import { BeltJourney } from './BeltJourney'
 import { business, locality, address } from './data.ts'
 import { wallTime } from './time.ts'
@@ -288,6 +289,7 @@ function App() {
         <Contact />
       </main>
       <Footer now={now} />
+      <PrintSchedule />
     </>
   )
 }
