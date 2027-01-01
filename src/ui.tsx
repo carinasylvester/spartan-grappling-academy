@@ -134,7 +134,7 @@ const alts: Record<string, string> = {
   women: 'Two women drilling collar and sleeve grips.',
   nogi: 'No-Gi partners in wrestling stances preparing to engage.',
   room: 'Students in white, blue and black Gis watching a demonstration from the red mat.',
-  grip: 'A hand grips the thick woven lapel of a white Gi.',
+  'white-belt': 'A white belt tied over a black Jiu-Jitsu gi.',
   belt: 'A worn black belt with a red rank bar resting on a folded Gi.',
   group:
     'Spartan Grappling Academy students and instructors throwing their belts into the air in Springtown.',

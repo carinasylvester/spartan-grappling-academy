@@ -28,8 +28,8 @@ function Academy() {
           <div className="room-image">
             <Photo name="room" />
           </div>
-          <div className="grip-image">
-            <Photo name="grip" />
+          <div className="belt-detail">
+            <Photo name="white-belt" />
           </div>
           <Patch />
         </div>

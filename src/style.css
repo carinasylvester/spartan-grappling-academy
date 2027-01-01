@@ -612,7 +612,7 @@ h1 {
 .room-image img {
   object-position: 22% center;
 }
-.grip-image {
+.belt-detail {
   position: absolute;
   width: 55%;
   right: 0;
@@ -1561,7 +1561,7 @@ footer.dark {
   .room-image {
     aspect-ratio: 0.78;
   }
-  .grip-image {
+  .belt-detail {
     width: 75%;
   }
   .patch {
@@ -1751,7 +1751,7 @@ footer.dark {
   .collage {
     padding: 0 10% 12% 0;
   }
-  .grip-image {
+  .belt-detail {
     width: 50%;
     aspect-ratio: 1.4;
     border-width: 5px;
